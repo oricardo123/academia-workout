@@ -60,6 +60,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  scroll-padding-bottom: 5rem;
 }
 
 body {
@@ -270,6 +271,10 @@ h1 span {
   transform: translateY(-100%);
 }
 
+.site-header:focus-within {
+  transform: none;
+}
+
 .header-inner {
   display: flex;
   min-height: 5.5rem;
@@ -466,6 +471,21 @@ h1 span {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
+}
+
+.video-control-icon::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.8rem;
+  border-inline: 3px solid currentColor;
+}
+
+.video-control[data-paused="true"] .video-control-icon::before {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 0.4rem 0 0.4rem 0.65rem;
+  border-left-color: currentColor;
 }
 
 .scroll-cue {
@@ -1015,10 +1035,12 @@ h1 span {
 .lightbox-close {
   position: absolute;
   z-index: 2;
-  top: -2.8rem;
-  right: 0;
+  top: 0.5rem;
+  right: 0.5rem;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
-  background: transparent;
+  background: rgba(5, 5, 5, 0.82);
   color: var(--white);
   cursor: pointer;
   font-size: 2.4rem;
@@ -1549,7 +1571,7 @@ h1 span {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 
   .reveal,
@@ -1673,11 +1695,14 @@ h1 span {
 .gallery-note {
   max-width: 24rem;
   margin: 0 0 0.7rem auto;
-  color: var(--grey-dark);
   font-size: 0.82rem;
   font-weight: 600;
   line-height: 1.6;
   text-align: right;
+}
+
+.gallery-heading > p {
+  color: var(--grey-dark);
 }
 
 .gallery-grid {
@@ -1999,6 +2024,13 @@ h1 span {
   margin: 0;
   overflow: hidden;
   background: var(--black-soft);
+}
+
+.jiujitsu-media .jiujitsu-control {
+  inset: 0.75rem 0.75rem auto auto;
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
+  background: rgba(5, 5, 5, 0.82);
 }
 
 .jiujitsu-media img {
@@ -2401,8 +2433,7 @@ h1 span {
 
     transition:
       opacity 180ms ease,
-      transform 180ms ease,
-      visibility 180ms ease;
+      transform 180ms ease;
   }
 
   .primary-nav.open {
@@ -2411,6 +2442,10 @@ h1 span {
     pointer-events: auto;
 
     transform: translateY(0);
+  }
+
+  .primary-nav:not([inert]):focus-within {
+    visibility: visible;
   }
 
   /* Mobile menu links */
@@ -2444,9 +2479,29 @@ h1 span {
 }
 
 
+@media (min-width: 821px) {
+  .menu-toggle:focus {
+    display: block;
+  }
+}
+
+.reveal:focus-visible,
+.reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+
 /* Consent styles share the initial stylesheet to avoid another blocking request. */
 .analytics-consent[hidden],
 .analytics-consent [hidden] { display: none !important; }
+
+html:has(body.analytics-consent-open) {
+  scroll-padding-bottom: min(calc(var(--consent-height, 14rem) + 2rem), 60svh);
+}
+.analytics-consent-open .site-footer {
+  padding-bottom: calc(var(--consent-height, 14rem) + 2rem);
+}
+.menu-open .analytics-consent { visibility: hidden; }
 
 .analytics-consent {
   position: fixed;

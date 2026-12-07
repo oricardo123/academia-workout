@@ -41,9 +41,8 @@
       .forEach((link) => contactObserver.observe(link));
   }
 
-  const loadVideoPoster = (video) => {
+  const loadVideoPoster = (video, rect) => {
     if (!video.dataset?.poster) return;
-    const rect = video.getBoundingClientRect();
     const ratio = Number(video.dataset.posterRatio || 1);
     const requiredWidth = Math.max(rect.width, rect.height * ratio) *
       (window.devicePixelRatio || 1);
@@ -59,7 +58,6 @@
   };
 
   const loadVideoSource = (video) => {
-    loadVideoPoster(video);
     const deferredSources = [...video.querySelectorAll("source[data-src]")];
     if (deferredSources.length === 0) return;
 
@@ -70,39 +68,73 @@
     video.load();
   };
 
-  const setMenuState = (open) => {
+  const mobileMenu = window.matchMedia("(max-width: 820px)");
+  const menuBackground = new Set();
+  const brand = header?.querySelector(".brand");
+  const setMenuState = (open, focusDestination) => {
     if (!menuButton || !nav) return;
     menuButton.setAttribute("aria-expanded", String(open));
     menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     nav.classList.toggle("open", open);
+    nav.inert = mobileMenu.matches && !open;
     body.classList.toggle("menu-open", open);
+    if (open) {
+      document.querySelectorAll(".skip-link, main, footer, #analytics-consent").forEach((element) => {
+        if (element.inert) return;
+        menuBackground.add(element);
+        element.inert = true;
+      });
+      nav.scrollTop = 0;
+    } else {
+      menuBackground.forEach((element) => { element.inert = false; });
+      menuBackground.clear();
+    }
+    focusDestination?.focus({preventScroll: true});
   };
 
-  menuButton?.addEventListener("click", () => {
+  if (nav) nav.inert = mobileMenu.matches;
+  if (nav && menuButton) mobileMenu.addEventListener("change", () => {
+    const active = document.activeElement;
+    const destination = mobileMenu.matches && nav?.contains(active) ? menuButton :
+      !mobileMenu.matches && active === menuButton ? navLinks[0] : null;
+    setMenuState(false, destination);
+  });
+  menuButton?.addEventListener("click", (event) => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    setMenuState(!isOpen);
+    setMenuState(!isOpen, isOpen ? menuButton : event.detail === 0 ? navLinks[0] : null);
   });
 
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => setMenuState(false));
+  header?.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (body.classList.contains("menu-open")) setMenuState(false, document.getElementById(link.hash.slice(1)));
   });
 
   document.addEventListener("keydown", (event) => {
+    if (!body.classList.contains("menu-open")) return;
     if (event.key === "Escape") {
-      setMenuState(false);
-      if (lightbox?.open) lightbox.close();
+      event.preventDefault();
+      setMenuState(false, menuButton);
+    } else if (event.key === "Tab") {
+      const last = navLinks[navLinks.length - 1];
+      if (event.shiftKey && document.activeElement === brand) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        brand?.focus();
+      }
     }
   });
 
-  let lastScrollY = window.scrollY;
+  let lastScrollY = null;
   let scrollTicking = false;
 
-  const updateHeader = () => {
-    const currentScrollY = window.scrollY;
+  const updateHeader = (currentScrollY) => {
     header?.classList.toggle("scrolled", currentScrollY > 24);
 
     if (!body.classList.contains("menu-open") && currentScrollY > 500) {
-      header?.classList.toggle("hidden", currentScrollY > lastScrollY + 8);
+      header?.classList.toggle("hidden", lastScrollY !== null && currentScrollY > lastScrollY + 8);
     } else {
       header?.classList.remove("hidden");
     }
@@ -115,26 +147,31 @@
     "scroll",
     () => {
       if (!scrollTicking) {
-        window.requestAnimationFrame(updateHeader);
+        window.requestAnimationFrame(() => updateHeader(window.scrollY));
         scrollTicking = true;
       }
     },
     { passive: true },
   );
-  updateHeader();
+  if ("IntersectionObserver" in window) {
+    const initialPosition = new IntersectionObserver(([entry], observer) => {
+      if (lastScrollY === null) updateHeader(Math.max(0, -entry.boundingClientRect.top));
+      observer.disconnect();
+    });
+    initialPosition.observe(body);
+  } else {
+    window.requestAnimationFrame(() => updateHeader(window.scrollY));
+  }
 
   const updateVideoControl = (control, video) => {
-    const icon = control.querySelector(".video-control-icon");
     const label = control.querySelector(".video-control-label");
     const isPaused = video.paused;
 
-    control.setAttribute("aria-pressed", String(isPaused));
-    control.setAttribute(
-      "aria-label",
-      isPaused ? "Reproduzir vídeo" : "Pausar vídeo",
-    );
-    if (icon) icon.textContent = isPaused ? "▶" : "Ⅱ";
-    if (label) label.textContent = isPaused ? "Reproduzir" : "Pausar";
+    const action = isPaused ? "Reproduzir" : "Pausar";
+    control.dataset.paused = String(isPaused);
+    control.setAttribute("aria-label", action + " " + control.dataset.videoLabel);
+    control.setAttribute("aria-description", isPaused ? "Em pausa" : "Em reprodução");
+    if (label) label.textContent = action;
   };
 
   videoControls.forEach((control) => {
@@ -196,8 +233,8 @@
       (entries, observer) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          loadVideoPoster(entry.target);
-          if (!prefersReducedMotion) loadAndPlayVideo(entry.target);
+          loadVideoPoster(entry.target, entry.boundingClientRect);
+          if (!prefersReducedMotion && entry.target.querySelector("source[data-src]")) loadAndPlayVideo(entry.target);
           observer.unobserve(entry.target);
         });
       },
@@ -206,7 +243,7 @@
     lazyVideos.forEach((video) => videoObserver.observe(video));
   } else {
     lazyVideos.forEach((video) => {
-      loadVideoPoster(video);
+      loadVideoPoster(video, video.getBoundingClientRect());
       if (!prefersReducedMotion) loadAndPlayVideo(video);
     });
   }
@@ -304,10 +341,10 @@
           if (!entry.isIntersecting) return;
           const activeId = entry.target.id;
           navLinks.forEach((link) => {
-            link.classList.toggle(
-              "active",
-              link.getAttribute("href") === `#${activeId}`,
-            );
+            const current = link.hash === `#${activeId}`;
+            link.classList.toggle("active", current);
+            if (current) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
           });
         });
       },
@@ -343,9 +380,10 @@
       if (galleryActions) galleryActions.hidden = true;
     } else {
       setGalleryState(false);
-      galleryToggle.addEventListener("click", () => {
+      galleryToggle.addEventListener("click", (event) => {
         const expanded = galleryToggle.getAttribute("aria-expanded") === "true";
         setGalleryState(!expanded);
+        if (!expanded && event.detail === 0) galleryExtras[0].focus();
       });
     }
   }
@@ -362,6 +400,7 @@
 
   lightboxClose?.addEventListener("click", () => lightbox?.close());
   lightbox?.addEventListener("click", (event) => {
+    if (event.target !== lightbox) return;
     const rect = lightbox.getBoundingClientRect();
     const inside =
       event.clientX >= rect.left &&
@@ -372,6 +411,6 @@
   });
   lightbox?.addEventListener("close", () => {
     body.classList.remove("lightbox-open");
-    if (lightboxImage) lightboxImage.src = "";
+    lightboxImage?.removeAttribute("src");
   });
 })();

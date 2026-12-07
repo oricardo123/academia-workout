@@ -1,6 +1,14 @@
 .analytics-consent[hidden],
 .analytics-consent [hidden] { display: none !important; }
 
+html:has(body.analytics-consent-open) {
+  scroll-padding-bottom: min(calc(var(--consent-height, 14rem) + 2rem), 60svh);
+}
+.analytics-consent-open .site-footer {
+  padding-bottom: calc(var(--consent-height, 14rem) + 2rem);
+}
+.menu-open .analytics-consent { visibility: hidden; }
+
 .analytics-consent {
   position: fixed;
   z-index: 10000;

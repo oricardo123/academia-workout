@@ -9,6 +9,7 @@
   if (document.querySelector("#analytics-consent")) return;
 
   const storageKey = `analytics-consent-${measurementId}-v1`;
+  const focusKey = storageKey + "-return-focus";
   const lifetime = 180 * 24 * 60 * 60 * 1000;
   const disableKey = `ga-disable-${measurementId}`;
   let started = false;
@@ -107,7 +108,12 @@
     window[disableKey] = true;
     clearAnalyticsCookies();
     // Reload removes Google's runtime after a withdrawal; next load stays untagged.
-    if (started) location.reload();
+    if (started) {
+      if (document.activeElement === preferences) {
+        try { sessionStorage.setItem(focusKey, "1"); } catch { /* Storage is optional. */ }
+      }
+      location.reload();
+    }
   }
 
   function contactEvent(href) {
@@ -131,7 +137,8 @@
     const name = contactEvent(link.href);
     if (!name) return;
     const area = link.closest("header, footer, section[id]");
-    const placement = area?.id || area?.tagName.toLowerCase() || "floating";
+    const placement = link.classList?.contains("mobile-whatsapp")
+      ? "floating" : area?.id || area?.tagName.toLowerCase() || "floating";
     window.gtag("event", name, {
       send_to: measurementId,
       link_placement: placement,
@@ -183,7 +190,17 @@
   [reject, accept, close].forEach((button) => { button.type = "button"; });
   actions.append(accept, reject, close);
   banner.append(content, actions);
-  document.body.append(banner);
+  const skipLink = document.querySelector(".skip-link");
+  if (skipLink) skipLink.after(banner);
+  else document.body.append(banner);
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(([entry]) => {
+      if (banner.hidden) return;
+      const box = entry.borderBoxSize?.[0] || entry.borderBoxSize;
+      const height = box?.blockSize ?? banner.offsetHeight;
+      document.documentElement.style.setProperty("--consent-height", Math.ceil(height) + "px");
+    }).observe(banner, {box: "border-box"});
+  }
 
   const preferencesRow = element("div", "analytics-preferences");
   const preferences = element("button");
@@ -208,10 +225,13 @@
   new MutationObserver(translate).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
 
   function hideBanner() {
+    const inside = document.activeElement && banner.contains(document.activeElement);
+    const destination = inside && (returnFocus || (document.activeElement.matches(":focus-visible") && skipLink));
     banner.hidden = true;
     document.body.classList.remove("analytics-consent-open");
     preferences.setAttribute("aria-expanded", "false");
-    if (returnFocus) { returnFocus.focus(); returnFocus = null; }
+    returnFocus = null;
+    if (destination) destination.focus({preventScroll: true});
   }
   function showBanner(focus = false) {
     close.hidden = !consent;
@@ -246,4 +266,10 @@
     clearAnalyticsCookies();
     if (!consent) showBanner();
   }
+  try {
+    if (sessionStorage.getItem(focusKey) === "1") {
+      sessionStorage.removeItem(focusKey);
+      if (consent === "denied") preferences.focus();
+    }
+  } catch { /* The preference remains usable without session storage. */ }
 })();

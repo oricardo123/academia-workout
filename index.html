@@ -96,10 +96,10 @@
       href="assets/images/favicon/apple-touch-icon.png?v=4"
     />
 
-    <link rel="stylesheet" href="css/styles.css?v=20261025-1" />
+    <link rel="stylesheet" href="css/styles.css?v=879397f6c329" />
 
-    <script defer src="js/site-analytics.js?v=4ced32c02ae4" data-site-analytics="" data-measurement-id="G-YXJL6ZBKG0" data-allowed-hosts="www.academia-workout.com,academia-workout.com"></script>
-    <script src="js/script.js?v=20261025-1" defer></script>
+    <script defer src="js/site-analytics.js?v=a85152c55351" data-site-analytics="" data-measurement-id="G-YXJL6ZBKG0" data-allowed-hosts="www.academia-workout.com,academia-workout.com"></script>
+    <script src="js/script.js?v=2e754c0c8c67" defer></script>
 
     <script type="application/ld+json">
       {
@@ -211,10 +211,12 @@
       </div>
     </header>
 
-    <main id="main">
-      <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <main id="main" tabindex="-1">
+      <section class="hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
         <video
           class="hero-video"
+          id="hero-video"
+          aria-label="Vídeo de apresentação da Academia Workout"
           autoplay
           muted
           loop
@@ -257,19 +259,20 @@
           class="video-control"
           type="button"
           data-video-target=".hero-video"
-          aria-label="Pausar vídeo principal"
-          aria-pressed="false"
+          data-video-label="vídeo principal"
+          aria-controls="hero-video"
+          aria-label="Reproduzir vídeo principal"
+          data-paused="true"
         >
-          <span class="video-control-icon" aria-hidden="true">Ⅱ</span>
-          <span class="video-control-label">Pausar</span>
+          <span class="video-control-icon" aria-hidden="true"></span>
+          <span class="video-control-label">Reproduzir</span>
         </button>
 
         <a
           class="scroll-cue"
           href="#espaco"
-          aria-label="Continuar para a secção seguinte"
         >
-          <span>Scroll</span>
+          <span>Ver o espaço</span>
           <i aria-hidden="true"></i>
         </a>
       </section>
@@ -297,9 +300,10 @@
           </article>
         </div>
       </section>
-      <section class="drone-showcase" id="espaco" aria-labelledby="drone-title">
+      <section class="drone-showcase" id="espaco" aria-labelledby="drone-title" tabindex="-1">
         <video
           id="drone-video"
+          aria-label="Vista aérea do espaço da Academia Workout"
           class="drone-video"
           muted
           loop
@@ -333,11 +337,13 @@
           class="video-control drone-control"
           type="button"
           data-video-target="#drone-video"
-          aria-label="Pausar vídeo da academia"
-          aria-pressed="false"
+          data-video-label="vídeo da academia"
+          aria-controls="drone-video"
+          aria-label="Reproduzir vídeo da academia"
+          data-paused="true"
         >
-          <span class="video-control-icon" aria-hidden="true">Ⅱ</span>
-          <span class="video-control-label">Pausar</span>
+          <span class="video-control-icon" aria-hidden="true"></span>
+          <span class="video-control-label">Reproduzir</span>
         </button>
       </section>
 
@@ -375,7 +381,7 @@
         </article>
       </section>
 
-      <section class="section training" id="treino">
+      <section class="section training" id="treino" tabindex="-1">
         <div class="container">
           <div class="section-heading reveal">
             <div>
@@ -455,6 +461,7 @@
       <section
         class="section jiujitsu-section"
         id="jiujitsu"
+        tabindex="-1"
         aria-labelledby="jiujitsu-title"
       >
         <div class="container jiujitsu-grid">
@@ -526,6 +533,12 @@
             </video>
 
             <div class="jiujitsu-video-shade" aria-hidden="true"></div>
+            <button class="video-control jiujitsu-control" type="button"
+              data-video-target="#jiujitsu-video" data-video-label="vídeo de Jiu-Jitsu"
+              aria-controls="jiujitsu-video" aria-label="Reproduzir vídeo de Jiu-Jitsu" data-paused="true">
+              <span class="video-control-icon" aria-hidden="true"></span>
+              <span class="video-control-label">Reproduzir</span>
+            </button>
 
             <figcaption>
               <span>Focus Jiu-Jitsu HQ</span>
@@ -535,7 +548,7 @@
         </div>
       </section>
 
-      <section class="section coaching" id="acompanhamento">
+      <section class="section coaching" id="acompanhamento" tabindex="-1">
         <div class="container coaching-grid">
           <figure class="coaching-photo reveal">
             <img
@@ -582,7 +595,7 @@
         </div>
       </section>
 
-      <section class="section gallery-section" id="galeria">
+      <section class="section gallery-section" id="galeria" tabindex="-1">
         <div class="container">
           <div class="section-heading gallery-heading reveal">
             <div>
@@ -775,7 +788,7 @@
         </div>
       </section>
 
-      <section class="section contact-section" id="contactos">
+      <section class="section contact-section" id="contactos" tabindex="-1">
         <div class="container contact-grid">
           <div class="contact-copy reveal">
             <p class="eyebrow">Horário e localização</p>
@@ -848,7 +861,7 @@
           </div>
         </div>
       </section>
-      <section class="section visit-questions" id="perguntas" aria-labelledby="questions-title">
+      <section class="section visit-questions" id="perguntas" aria-labelledby="questions-title" tabindex="-1">
         <div class="container">
           <div class="section-heading">
             <div>
@@ -877,16 +890,16 @@
       </section>
     </main>
 
-    <a
-      class="mobile-whatsapp"
-      href="https://wa.me/351932665662?text=Ol%C3%A1%2C%20Academia%20Workout.%20Gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es."
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Enviar mensagem para a Academia Workout no WhatsApp"
-      >Falar no WhatsApp</a
-    >
-
     <footer class="site-footer">
+      <a
+        class="mobile-whatsapp"
+        href="https://wa.me/351932665662?text=Ol%C3%A1%2C%20Academia%20Workout.%20Gostaria%20de%20obter%20mais%20informa%C3%A7%C3%B5es."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Falar no WhatsApp com a Academia Workout"
+        >Falar no WhatsApp</a
+      >
+
       <div class="container footer-main">
         <a class="footer-logo" href="#inicio" aria-label="Voltar ao início">
           <span class="brand-badge">
@@ -939,7 +952,7 @@
       >
         ×
       </button>
-      <img src="" alt="" />
+      <img alt="" />
     </dialog>
   </body>
 </html>

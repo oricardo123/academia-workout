@@ -16,6 +16,9 @@
 
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://www.academia-workout.com/" />
+    <link rel="alternate" hreflang="pt-PT" href="https://www.academia-workout.com/" />
+    <link rel="alternate" hreflang="en" href="https://www.academia-workout.com/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.academia-workout.com/" />
 
     <meta
       property="og:title"
@@ -29,6 +32,7 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_PT" />
+    <meta property="og:locale:alternate" content="en_GB" />
     <meta property="og:site_name" content="Academia Workout" />
     <meta property="og:url" content="https://www.academia-workout.com/" />
     <meta
@@ -96,10 +100,10 @@
       href="assets/images/favicon/apple-touch-icon.png?v=4"
     />
 
-    <link rel="stylesheet" href="css/styles.css?v=879397f6c329" />
+    <link rel="stylesheet" href="css/styles.css?v=f2db6f3c2b7e" />
 
     <script defer src="js/site-analytics.js?v=a85152c55351" data-site-analytics="" data-measurement-id="G-YXJL6ZBKG0" data-allowed-hosts="www.academia-workout.com,academia-workout.com"></script>
-    <script src="js/script.js?v=2e754c0c8c67" defer></script>
+    <script src="js/script.js?v=feae7d5b57b0" defer></script>
 
     <script type="application/ld+json">
       {
@@ -110,7 +114,7 @@
             "@id": "https://www.academia-workout.com/#website",
             "url": "https://www.academia-workout.com/",
             "name": "Academia Workout",
-            "inLanguage": "pt-PT",
+            "inLanguage": ["pt-PT", "en"],
             "publisher": {
               "@id": "https://www.academia-workout.com/#business"
             }
@@ -180,6 +184,10 @@
           </span>
         </a>
 
+        <nav class="language-switch" aria-label="Idioma">
+          <span lang="pt-PT" aria-current="page">PT</span>
+          <a lang="en" hreflang="en" href="./en/" aria-label="EN — English">EN</a>
+        </nav>
         <button
           class="menu-toggle"
           type="button"
@@ -201,11 +209,12 @@
           <a href="#acompanhamento">Acompanhamento</a>
           <a href="#galeria">Galeria</a>
           <a href="#contactos">Contactos</a>
+          <a href="#perguntas" aria-label="FAQ — Perguntas frequentes">FAQ</a>
         </nav>
 
         <a
           class="button button-small header-cta"
-          href="#contactos"
+          href="#primeira-visita"
           >Visita-nos</a
         >
       </div>
@@ -230,13 +239,13 @@
         <div class="hero-grid" aria-hidden="true"></div>
 
         <div class="container hero-content">
-          <p class="eyebrow reveal">Academia Workout · Matosinhos</p>
+          <p class="eyebrow reveal">Treina sem limites.</p>
           <h1 id="hero-title" class="reveal">
-            Treina<br /><span>sem limites.</span>
+            O teu ginásio em <br /><span>Matosinhos Sul.</span>
           </h1>
           <p class="hero-copy reveal">
-            O teu ginásio em Matosinhos, com musculação, cardio, treino
-            funcional e Jiu-Jitsu.
+            Musculação, cardio, treino funcional e <span class="keep-together">Jiu-Jitsu.</span>
+            Aberto todos os dias, sem fidelização.
           </p>
           <div class="hero-actions reveal">
             <a
@@ -251,7 +260,7 @@
             >
           </div>
           <p class="hero-note reveal">
-            Visita-nos sem marcação, durante o horário de funcionamento.
+            <a href="#primeira-visita">Vem conhecer o espaço sem marcação.</a>
           </p>
         </div>
 
@@ -275,6 +284,25 @@
           <span>Ver o espaço</span>
           <i aria-hidden="true"></i>
         </a>
+      </section>
+
+      <section class="first-visit" id="primeira-visita" aria-labelledby="visit-title" tabindex="-1">
+        <div class="container visit-grid">
+          <div class="visit-copy reveal">
+            <p class="eyebrow">Visitas sem marcação</p>
+            <h2 id="visit-title">A tua primeira <br />visita à Workout.</h2>
+            <p>Passa pela receção durante o <a href="#contactos">horário de funcionamento</a>.
+              Mostramos-te as zonas de treino e tiramos as tuas dúvidas.</p>
+            <p>Também podes fazer um <a href="#experimentar">treino experimental</a> antes de te inscreveres.</p>
+            <div class="visit-actions">
+              <a class="button button-light" href="https://wa.me/351932665662?text=Ol%C3%A1%21%20Gostava%20de%20saber%20quais%20s%C3%A3o%20os%20pre%C3%A7os%20e%20as%20condi%C3%A7%C3%B5es%20de%20inscri%C3%A7%C3%A3o%20na%20Academia%20Workout." target="_blank" rel="noopener noreferrer">Pedir preços por WhatsApp</a>
+              <a class="text-link" href="#como-chegar">Como chegar</a>
+            </div>
+          </div>
+          <img class="visit-photo reveal" src="assets/images/coach-member-welcome.webp"
+            alt="Professor da Workout a cumprimentar um aluno na sala de musculação"
+            loading="lazy" decoding="async" width="1536" height="2048" />
+        </div>
       </section>
 
       <section class="stats-strip" aria-label="Números da Academia Workout">
@@ -324,11 +352,9 @@
 
         <div class="container drone-content reveal">
           <p class="eyebrow">Conhece o espaço por inteiro</p>
-          <h2 id="drone-title">Uma academia.<br />Tudo o que precisas.</h2>
+          <h2 id="drone-title">1&nbsp;500&nbsp;m² dedicados <br />ao teu treino.</h2>
           <p>
-            Musculação, peso livre, treino funcional, cardio e Jiu-Jitsu
-            reunidos num espaço amplo, completo e preparado para todos os
-            níveis.
+            Mais de 150 máquinas, uma zona de pesos livres e espaços para cardio e treino funcional.
           </p>
           <a class="button" href="#contactos">Ver horário e localização</a>
         </div>
@@ -361,7 +387,7 @@
           <div class="space-panel-shade"></div>
           <div class="space-panel-copy">
             <span>01 · Musculação</span>
-            <h2>Espaço para<br />treinar a sério.</h2>
+            <h2>Espaço para <br />treinar a sério.</h2>
           </div>
         </article>
 
@@ -386,7 +412,7 @@
           <div class="section-heading reveal">
             <div>
               <p class="eyebrow">Treino sem distrações</p>
-              <h2>Musculação, cardio<br />e treino funcional.</h2>
+              <h2>Musculação, cardio <br />e treino funcional.</h2>
             </div>
             <p>
               Na sala de musculação, podes alternar entre as máquinas e os
@@ -467,7 +493,7 @@
         <div class="container jiujitsu-grid">
           <div class="jiujitsu-copy reveal">
             <p class="eyebrow">Focus Jiu-Jitsu HQ</p>
-            <h2 id="jiujitsu-title">Jiu-Jitsu<br />em Matosinhos.</h2>
+            <h2 id="jiujitsu-title">Jiu-Jitsu <br />em Matosinhos.</h2>
             <p class="lead">
               Uma das maiores áreas de Jiu-Jitsu da região, dentro da Academia
               Workout.
@@ -500,7 +526,7 @@
             <div class="jiujitsu-actions">
               <a
                 class="button"
-                href="https://wa.me/351932665662?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Jiu-Jitsu%20na%20Academia%20Workout."
+                href="https://marcar.focusjiujitsu.com/marcar?lang=pt"
                 target="_blank"
                 rel="noopener noreferrer"
                 >Marcar aula experimental</a
@@ -509,6 +535,10 @@
                 >Conhecer a Focus Jiu-Jitsu <span aria-hidden="true">↗</span></a
               >
             </div>
+            <p class="jiujitsu-contact">
+              Tens dúvidas sobre as aulas?
+              <a href="https://wa.me/351932665662?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20Jiu-Jitsu%20na%20Academia%20Workout." target="_blank" rel="noopener noreferrer">Fala connosco no WhatsApp.</a>
+            </p>
           </div>
 
           <figure class="jiujitsu-media reveal">
@@ -562,26 +592,24 @@
           </figure>
 
           <div class="coaching-copy reveal">
-            <p class="eyebrow">Não tens de fazer tudo sozinho</p>
-            <h2>Treina melhor.<br />Evolui com direção.</h2>
+            <p class="eyebrow">Desde o primeiro dia</p>
+            <h2>Acompanhamento <br />e treino pessoal.</h2>
             <p class="lead">
-              Se estás a começar no ginásio, pede orientação à equipa.
+              Nunca treinaste num ginásio? Um professor ajuda-te a começar.
             </p>
             <p>
-              A equipa está presente para ajudar na adaptação aos equipamentos,
-              corrigir movimentos e tornar o treino mais seguro e eficiente seja
-              qual for o teu ponto de partida.
+              Mostra-te como ajustar as máquinas, acompanha os teus movimentos e explica-te cada exercício do teu plano.
             </p>
 
             <ul class="feature-list">
-              <li><span>01</span> Orientação no espaço</li>
-              <li><span>02</span> Apoio técnico</li>
-              <li><span>03</span> Treino pessoal</li>
+              <li><span>01</span> Avaliação física</li>
+              <li><span>02</span> Plano de treino</li>
+              <li><span>03</span> Apoio na sala de musculação</li>
             </ul>
 
             <p>
-              Se procuras treino pessoal, fala com a equipa para saberes como
-              funciona e conheceres as condições.
+              Preferes treinar com um personal trainer?
+              <a href="#treino-pessoal">Descobre como funciona o treino pessoal.</a>
             </p>
 
             <a
@@ -600,9 +628,9 @@
           <div class="section-heading gallery-heading reveal">
             <div>
               <p class="eyebrow">Dentro da Workout</p>
-              <h2>O Nosso Espaço</h2>
+              <h2>Conhece as instalações <br />da Workout.</h2>
             </div>
-            <p class="gallery-note">Todos os níveis.</p>
+            <p class="gallery-note">Seleciona uma fotografia para a ampliar.</p>
           </div>
 
           <div class="gallery-grid" id="gallery-grid">
@@ -610,11 +638,11 @@
               class="gallery-item gallery-horizontal reveal"
               type="button"
               data-full="assets/images/foto%20gym/DJI_20260720133348_0054_D.jpg"
-              data-alt="Vista geral da Academia Workout"
+              data-alt="Vista de cima das máquinas de musculação junto à parede espelhada"
             >
               <img
                 src="assets/images/gallery/dji-0054-gallery.webp"
-                alt="Vista geral da Academia Workout"
+                alt="Vista de cima das máquinas de musculação junto à parede espelhada"
                 loading="lazy"
                 decoding="async"
                 width="1280"
@@ -626,11 +654,11 @@
               class="gallery-item gallery-horizontal reveal"
               type="button"
               data-full="assets/images/foto%20gym/DJI_20260720133700_0059_D.jpg"
-              data-alt="Área principal de treino da Academia Workout"
+              data-alt="Filas de máquinas e bancos vistas a partir do piso superior"
             >
               <img
                 src="assets/images/gallery/dji-0059-gallery.webp"
-                alt="Área principal de treino da Academia Workout"
+                alt="Filas de máquinas e bancos vistas a partir do piso superior"
                 loading="lazy"
                 decoding="async"
                 width="1280"
@@ -642,12 +670,12 @@
               class="gallery-item gallery-horizontal gallery-extra reveal"
               type="button"
               data-full="assets/images/foto%20gym/RIC07653.jpg"
-              data-alt="Zona de treino da Academia Workout"
+              data-alt="Zona de máquinas de força junto ao corredor central"
               hidden
             >
               <img
                 src="assets/images/gallery/ric-7653-gallery.webp"
-                alt="Zona de treino da Academia Workout"
+                alt="Zona de máquinas de força junto ao corredor central"
                 loading="lazy"
                 decoding="async"
                 width="1280"
@@ -659,11 +687,11 @@
                 class="gallery-item gallery-horizontal reveal"
                 type="button"
                 data-full="assets/images/foto%20gym/DJI_20260720134101_0067_D.jpg"
-                data-alt="Vista ampla da Academia Workout"
+                data-alt="Corredor central da sala de musculação e máquinas de cabos"
               >
                 <img
                   src="assets/images/gallery/dji-0067-gallery.webp"
-                  alt="Vista ampla da Academia Workout"
+                  alt="Corredor central da sala de musculação e máquinas de cabos"
                   loading="lazy"
                   decoding="async"
                   width="1280"
@@ -675,11 +703,11 @@
                 class="gallery-item gallery-horizontal reveal"
                 type="button"
                 data-full="assets/images/foto%20gym/RIC07624.jpg"
-                data-alt="Espaço de treino da Academia Workout"
+                data-alt="Vista geral das máquinas sob a claraboia da sala de treino"
               >
                 <img
                   src="assets/images/gallery/ric-7624-gallery.webp"
-                  alt="Espaço de treino da Academia Workout"
+                  alt="Vista geral das máquinas sob a claraboia da sala de treino"
                   loading="lazy"
                   decoding="async"
                   width="1280"
@@ -691,11 +719,11 @@
                 class="gallery-item gallery-horizontal reveal"
                 type="button"
                 data-full="assets/images/foto%20gym/RIC07629.jpg"
-                data-alt="Equipamento da Academia Workout"
+                data-alt="Bancos e máquinas de musculação ao longo do corredor central"
               >
                 <img
                   src="assets/images/gallery/ric-7629-gallery.webp"
-                  alt="Equipamento da Academia Workout"
+                  alt="Bancos e máquinas de musculação ao longo do corredor central"
                   loading="lazy"
                   decoding="async"
                   width="1280"
@@ -707,12 +735,12 @@
                 class="gallery-item gallery-horizontal gallery-extra reveal"
                 type="button"
                 data-full="assets/images/foto%20gym/RIC07635.jpg"
-                data-alt="Área de musculação da Academia Workout"
+                data-alt="Plataforma e suporte de discos na zona de pesos livres"
                 hidden
               >
                 <img
                   src="assets/images/gallery/ric-7635-gallery.webp"
-                  alt="Área de musculação da Academia Workout"
+                  alt="Plataforma e suporte de discos na zona de pesos livres"
                   loading="lazy"
                   decoding="async"
                   width="1280"
@@ -724,12 +752,12 @@
                 class="gallery-item gallery-horizontal gallery-extra reveal"
                 type="button"
                 data-full="assets/images/foto%20gym/RIC07644.jpg"
-                data-alt="Ambiente de treino da Academia Workout"
+                data-alt="Zona de treino funcional com halteres e bicicletas"
                 hidden
               >
                 <img
                   src="assets/images/gallery/ric-7644-gallery.webp"
-                  alt="Ambiente de treino da Academia Workout"
+                  alt="Zona de treino funcional com halteres e bicicletas"
                   loading="lazy"
                   decoding="async"
                   width="1280"
@@ -741,11 +769,11 @@
               class="gallery-item gallery-horizontal reveal"
               type="button"
               data-full="assets/images/foto%20gym/DJI_20260720133719_0060_D.jpg"
-              data-alt="Equipamento e espaço da Academia Workout"
+              data-alt="Vista da sala de musculação e do piso superior ao fundo"
             >
               <img
                 src="assets/images/gallery/dji-0060-gallery.webp"
-                alt="Equipamento e espaço da Academia Workout"
+                alt="Vista da sala de musculação e do piso superior ao fundo"
                 loading="lazy"
                 decoding="async"
                 width="1280"
@@ -779,7 +807,7 @@
         </div>
         <div class="container cta-content reveal">
           <p class="eyebrow">O próximo passo é simples</p>
-          <h2>Vem conhecer<br />a Academia Workout.</h2>
+          <h2>Vem conhecer <br />a Academia Workout.</h2>
           <a
             class="button button-light"
             href="#contactos"
@@ -792,37 +820,12 @@
         <div class="container contact-grid">
           <div class="contact-copy reveal">
             <p class="eyebrow">Horário e localização</p>
-            <h2>Ginásio em<br />Matosinhos.</h2>
-            <p>
-              Vens de metro? Sai em Matosinhos Sul, na Linha A. A Academia
-              Workout fica na Rua Afonso Cordeiro, 711. Podes visitar o
-              ginásio sem marcação durante o horário de funcionamento.
-            </p>
-
-            <div class="contact-details">
-              <div>
-                <span>Morada</span>
-                <strong
-                  >Rua Afonso Cordeiro 711<br />4450-007 Matosinhos</strong
-                >
-              </div>
-              <div>
-                <span>Horário</span>
-                <strong
-                  >Segunda–Sexta: 06:00–22:00<br />Sábado: 08:00–20:00<br />Domingo:
-                  08:00–18:00</strong
-                >
-              </div>
-              <div class="contact-phone">
-                <span>Telefone</span>
-                <strong
-                  ><a
-                    href="tel:+351932665662"
-                    >+351 932 665 662</a
-                  ></strong
-                >
-              </div>
-            </div>
+            <h2>Ginásio em <br />Matosinhos.</h2>
+            <p>Estamos na Rua Afonso Cordeiro, entre o Pingo Doce e o Mercadona.
+              Se vieres de metro, sai em Matosinhos Sul, na Linha A.</p>
+            <p><a href="#como-chegar">Percurso a partir do Porto</a>
+              <span aria-hidden="true"> · </span>
+              <a href="#estacionamento">Estacionamento</a></p>
 
             <div class="contact-actions">
               <a
@@ -842,48 +845,95 @@
             </div>
           </div>
 
-          <div class="contact-visual reveal">
-            <img
-              src="assets/images/coach-member-welcome.webp"
-              alt="Profissional da Academia Workout a cumprimentar um membro"
-              loading="lazy"
-              width="1536"
-              height="2048"
-            />
-            <div class="contact-card">
-              <span>Primeira vez?</span>
+          <div class="contact-details reveal">
+            <div>
+              <span>Morada</span>
               <strong
-                >Não precisas de marcação. Aparece durante o horário de
-                funcionamento e fala com a receção — a equipa mostra-te o
-                espaço.</strong
+                >Rua Afonso Cordeiro, 711 <br />4450-007 Matosinhos</strong
+              >
+            </div>
+            <div>
+              <span>Horário</span>
+              <strong
+                >Segunda–Sexta: 06:00–22:00 <br />Sábado: 08:00–20:00 <br />Domingo:
+                08:00–18:00</strong
+              >
+            </div>
+            <div class="contact-phone">
+              <span>Telefone</span>
+              <strong
+                ><a
+                  href="tel:+351932665662"
+                  >+351 932 665 662</a
+                ></strong
               >
             </div>
           </div>
         </div>
       </section>
+
       <section class="section visit-questions" id="perguntas" aria-labelledby="questions-title" tabindex="-1">
-        <div class="container">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">Antes de visitares a Academia</p>
-              <h2 id="questions-title">Perguntas frequentes</h2>
-            </div>
+        <div class="container faq-layout">
+          <div class="faq-heading">
+            <p class="eyebrow">Antes de vires</p>
+            <h2 id="questions-title">Perguntas <br />frequentes.</h2>
           </div>
+
           <div class="questions-list">
-            <details>
-              <summary>Quais são os preços do ginásio?</summary>
-              <p>A equipa da Workout informa-te sobre as mensalidades e as condições de inscrição por WhatsApp.</p>
-              <p>
-                <a class="button" href="https://wa.me/351932665662?text=Ol%C3%A1%21%20Gostava%20de%20saber%20quais%20s%C3%A3o%20os%20pre%C3%A7os%20e%20as%20condi%C3%A7%C3%B5es%20de%20inscri%C3%A7%C3%A3o%20na%20Academia%20Workout." target="_blank" rel="noopener noreferrer">Pedir preços por WhatsApp</a>
-              </p>
-            </details>
-            <details>
+            <h3>Visitas e inscrições</h3>
+            <details id="visitar">
               <summary>Preciso de marcar uma visita?</summary>
-              <p>Não precisas de marcação para conhecer a Academia Workout, na Rua Afonso Cordeiro 711, 4450-007 Matosinhos. Visita-nos durante o <a href="#contactos">horário de funcionamento</a> e fala com a receção.</p>
+              <p>Não. Podes vir conhecer a Workout em qualquer dia da semana, durante o <a href="#contactos">horário de funcionamento</a>. Passa pela receção e a equipa mostra-te o ginásio.</p>
             </details>
-            <details>
-              <summary>A Academia Workout abre ao fim de semana?</summary>
-              <p>Sim. Ao sábado, abrimos das 08:00 às 20:00 e, ao domingo, das 08:00 às 18:00. De segunda a sexta, o horário é das 06:00 às 22:00.</p>
+            <details id="experimentar">
+              <summary>Posso experimentar o ginásio antes de me inscrever?</summary>
+              <p>Sim. O treino experimental custa <strong>10&nbsp;€</strong>. Se te inscreveres, descontamos esses 10&nbsp;€ na mensalidade.</p>
+            </details>
+            <details id="treino-avulso">
+              <summary>Posso treinar só um dia?</summary>
+              <p>Sim. Podes fazer um treino avulso no ginásio por <strong>10&nbsp;€</strong>, sem teres de pagar uma mensalidade.</p>
+            </details>
+            <details id="mensalidades">
+              <summary>Quanto custa a mensalidade?</summary>
+              <p>Envia-nos uma mensagem pelo WhatsApp para saberes os preços e as condições de inscrição.</p>
+              <p><a class="button" href="https://wa.me/351932665662?text=Ol%C3%A1%21%20Gostava%20de%20saber%20quais%20s%C3%A3o%20os%20pre%C3%A7os%20e%20as%20condi%C3%A7%C3%B5es%20de%20inscri%C3%A7%C3%A3o%20na%20Academia%20Workout." target="_blank" rel="noopener noreferrer">Pedir preços por WhatsApp</a></p>
+            </details>
+            <details id="fidelizacao">
+              <summary>Há algum período de fidelização?</summary>
+              <p>Não há fidelização. Tu decides durante quanto tempo queres treinar connosco.</p>
+            </details>
+
+            <h3>Treino e acompanhamento</h3>
+            <details id="primeiro-treino">
+              <summary>Nunca treinei num ginásio. Vou ter acompanhamento?</summary>
+              <p>Sim. Desde o primeiro dia, tens um professor para te orientar. Fazes uma avaliação física e recebes um plano de treino. Na sala, o professor mostra-te como usar as máquinas e ajuda-te a executar os exercícios.</p>
+            </details>
+            <details id="treino-pessoal">
+              <summary>Como funciona o treino pessoal?</summary>
+              <p>Começamos por te apresentar os nossos personal trainers. Um deles conversa contigo sobre os teus objetivos e faz a tua avaliação física. Depois, explica-te que tipo de acompanhamento faz mais sentido para ti e porquê.</p>
+            </details>
+            <details id="musculacao-jiu-jitsu">
+              <summary>Posso combinar musculação e Jiu-Jitsu?</summary>
+              <p>Sim. Podes fazer musculação na Workout e treinar na <a href="#jiujitsu">Focus Jiu-Jitsu</a> sem sair da academia. Quando preparares o teu plano com o professor, diz-lhe em que dias vais ao tatami. Assim, podem distribuir o esforço ao longo da semana e reservar tempo para recuperar entre treinos.</p>
+            </details>
+
+            <h3>Instalações e acessos</h3>
+            <details id="balnearios">
+              <summary>Há balneários e duches?</summary>
+              <p>Sim. Temos balneários com duches e encontras gel de banho em todos os chuveiros.</p>
+            </details>
+            <details id="fim-de-semana">
+              <summary>A Workout abre ao fim de semana?</summary>
+              <p>Sim. Ao sábado, abrimos das 08:00 às 20:00 e, ao domingo, das 08:00 às 18:00. De segunda a sexta-feira, podes treinar das 06:00 às 22:00.</p>
+            </details>
+            <details id="como-chegar">
+              <summary>Como chego à Workout a partir do Porto?</summary>
+              <p>Na Trindade, apanha a Linha A do metro em direção a Senhor de Matosinhos e sai em Matosinhos Sul. Da estação, segue a pé até à Rua Afonso Cordeiro, 711. Encontras a Workout entre o Pingo Doce e o Mercadona.</p>
+              <p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Academia+Workout%2C+Rua+Afonso+Cordeiro+711%2C+Matosinhos&amp;destination_place_id=ChIJ45MXVD5vJA0Rcy2T7LAxrog" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></p>
+            </details>
+            <details id="estacionamento">
+              <summary>Onde posso estacionar perto da Workout?</summary>
+              <p>Há estacionamento público na Rua Afonso Cordeiro e na rua adjacente. Mesmo ao lado da academia, tens também um parque de estacionamento privado.</p>
             </details>
           </div>
         </div>
@@ -914,8 +964,9 @@
             />
           </span>
         </a>
-        <p>High performance.<br />Um treino de cada vez.</p>
+        <p>High performance. <br />Um treino de cada vez.</p>
         <nav aria-label="Navegação do rodapé">
+          <a href="#primeira-visita">Primeira visita</a>
           <a href="#espaco">A academia</a>
           <a href="#treino">Treino</a>
           <a href="#jiujitsu">Jiu-Jitsu</a>

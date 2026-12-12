@@ -16,8 +16,42 @@
   const lightboxClose = lightbox?.querySelector(".lightbox-close");
   const galleryToggle = document.querySelector(".gallery-toggle");
   const galleryExtras = [...document.querySelectorAll(".gallery-extra")];
+  const english = document.documentElement.lang.startsWith("en");
+  const words = english
+    ? {open: "Open menu", close: "Close menu", play: "Play", pause: "Pause",
+       paused: "Paused", playing: "Playing", more: "Show more photos",
+       less: "Show fewer photos", photo: "Photo of Academia Workout"}
+    : {open: "Abrir menu", close: "Fechar menu", play: "Reproduzir", pause: "Pausar",
+       paused: "Em pausa", playing: "Em reprodução", more: "Ver mais fotografias",
+       less: "Ver menos fotografias", photo: "Fotografia da Academia Workout"};
+  const counterFormat = new Intl.NumberFormat(english ? "en-GB" : "pt-PT");
 
   if (year) year.textContent = new Date().getFullYear();
+
+  // Both pages share section IDs. Never copy arbitrary query strings to the other language.
+  const languageLink = document.querySelector(".language-switch a");
+  const syncFragment = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (languageLink) languageLink.hash = target?.id || "";
+    if (!target?.matches(".questions-list details")) return;
+    target.open = true;
+    target.querySelector("summary")?.focus({preventScroll: true});
+  };
+  window.addEventListener("hashchange", syncFragment);
+  // Keep the last question the visitor opened when switching languages.
+  document.querySelectorAll(".questions-list details[id]").forEach((question) => {
+    question.addEventListener("toggle", () => {
+      if (!languageLink) return;
+      if (question.open) languageLink.hash = question.id;
+      else if (languageLink.hash === "#" + question.id) languageLink.hash = "perguntas";
+    });
+  });
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", () => {
+      if (link.hash === location.hash) syncFragment();
+    });
+  });
+  syncFragment();
 
   // Avoid covering the visible WhatsApp buttons with the fixed mobile link.
   const mobileWhatsApp = document.querySelector(".mobile-whatsapp");
@@ -36,7 +70,7 @@
 
     document
       .querySelectorAll(
-        '.hero-actions a[href^="https://wa.me/"], .contact-actions a[href^="https://wa.me/"]',
+        'main a[href^="https://wa.me/"], .questions-list',
       )
       .forEach((link) => contactObserver.observe(link));
   }
@@ -74,7 +108,7 @@
   const setMenuState = (open, focusDestination) => {
     if (!menuButton || !nav) return;
     menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    menuButton.setAttribute("aria-label", open ? words.close : words.open);
     nav.classList.toggle("open", open);
     nav.inert = mobileMenu.matches && !open;
     body.classList.toggle("menu-open", open);
@@ -167,10 +201,10 @@
     const label = control.querySelector(".video-control-label");
     const isPaused = video.paused;
 
-    const action = isPaused ? "Reproduzir" : "Pausar";
+    const action = isPaused ? words.play : words.pause;
     control.dataset.paused = String(isPaused);
     control.setAttribute("aria-label", action + " " + control.dataset.videoLabel);
-    control.setAttribute("aria-description", isPaused ? "Em pausa" : "Em reprodução");
+    control.setAttribute("aria-description", isPaused ? words.paused : words.playing);
     if (label) label.textContent = action;
   };
 
@@ -304,7 +338,7 @@
     const step = (time) => {
       const progress = Math.min((time - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = Math.floor(target * eased).toLocaleString("pt-PT");
+      element.textContent = counterFormat.format(Math.floor(target * eased));
       if (progress < 1) window.requestAnimationFrame(step);
     };
 
@@ -327,9 +361,7 @@
     counters.forEach((counter) => counterObserver.observe(counter));
   } else {
     counters.forEach((counter) => {
-      counter.textContent = Number(counter.dataset.target || 0).toLocaleString(
-        "pt-PT",
-      );
+      counter.textContent = counterFormat.format(Number(counter.dataset.target || 0));
     });
   }
 
@@ -358,9 +390,7 @@
     if (!galleryToggle) return;
 
     galleryToggle.setAttribute("aria-expanded", String(expanded));
-    galleryToggle.textContent = expanded
-      ? "Ver menos fotografias"
-      : "Ver mais fotografias";
+    galleryToggle.textContent = expanded ? words.less : words.more;
 
     galleryExtras.forEach((item) => {
       if (expanded) {
@@ -392,7 +422,7 @@
     item.addEventListener("click", () => {
       if (!lightbox || !lightboxImage) return;
       lightboxImage.src = item.dataset.full || "";
-      lightboxImage.alt = item.dataset.alt || "Fotografia da Academia Workout";
+      lightboxImage.alt = item.dataset.alt || words.photo;
       lightbox.showModal();
       body.classList.add("lightbox-open");
     });
@@ -410,6 +440,8 @@
     if (!inside) lightbox.close();
   });
   lightbox?.addEventListener("close", () => {
+    // A queued close event can arrive after the next photo has already opened.
+    if (lightbox.open) return;
     body.classList.remove("lightbox-open");
     lightboxImage?.removeAttribute("src");
   });

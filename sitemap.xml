@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.academia-workout.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0054-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0059-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7653-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0067-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7624-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7629-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7635-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7644-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0060-gallery.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.academia-workout.com/en/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0054-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0059-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7653-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0067-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7624-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7629-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7635-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7644-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0060-gallery.webp</image:loc></image:image>
   </url>
 </urlset>

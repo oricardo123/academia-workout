@@ -70,7 +70,7 @@
 
     document
       .querySelectorAll(
-        'main a[href^="https://wa.me/"], .questions-list',
+        'main a[href^="https://wa.me/"], .questions-list, .training-options',
       )
       .forEach((link) => contactObserver.observe(link));
   }
@@ -421,7 +421,11 @@
   document.querySelectorAll(".gallery-item").forEach((item) => {
     item.addEventListener("click", () => {
       if (!lightbox || !lightboxImage) return;
-      lightboxImage.src = item.dataset.full || "";
+      // Reuse the matching gallery image on small screens. Keep the original for large displays.
+      const photo = item.querySelector("img");
+      const compact = window.matchMedia("(max-width: 820px)").matches;
+      lightboxImage.src = compact && photo?.src
+        ? (photo.currentSrc || photo.src) : item.dataset.full || photo?.src || "";
       lightboxImage.alt = item.dataset.alt || words.photo;
       lightbox.showModal();
       body.classList.add("lightbox-open");

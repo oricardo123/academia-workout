@@ -1159,6 +1159,37 @@ html[lang="en"] .gallery-heading h2 { font-size: min(15cqi, 7.25rem); }
   margin-inline: auto;
 }
 
+.training-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  margin: clamp(2rem, 5vw, 4rem) auto;
+  text-align: left;
+  max-width: 72rem;
+}
+.training-options article {
+  border-top: 1px solid currentColor;
+  padding-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.training-options h3 { font-size: clamp(2rem, 3.2vw, 3.2rem); margin-bottom: 0.75rem; }
+.training-options p { max-width: 38ch; margin-bottom: 0.75rem; }
+.training-options a {
+  margin-top: auto;
+  padding-block: 0.65rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 820px) {
+  .training-options { grid-template-columns: 1fr; max-width: 30rem; gap: 1rem; }
+  .training-options p { max-width: none; margin-bottom: 0.2rem; }
+  #opcoes-de-treino h2 { font-size: min(14vw, 6rem); }
+}
+
 .visit-questions {
   background: var(--black-soft);
   border-top: 1px solid var(--line);

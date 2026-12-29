@@ -2,7 +2,7 @@
 <urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.academia-workout.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0054-gallery.webp</image:loc></image:image>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0059-gallery.webp</image:loc></image:image>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7653-gallery.webp</image:loc></image:image>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://www.academia-workout.com/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0054-gallery.webp</image:loc></image:image>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0059-gallery.webp</image:loc></image:image>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7653-gallery.webp</image:loc></image:image>
@@ -25,5 +25,51 @@
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7635-gallery.webp</image:loc></image:image>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7644-gallery.webp</image:loc></image:image>
     <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/dji-0060-gallery.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.academia-workout.com/personal-trainer-matosinhos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/treino/supino.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/treino/agachamento-com-cinto.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.academia-workout.com/musculacao-matosinhos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/machine-press-effort.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/woman-leg-press.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/prensa.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/banco.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/seated-dumbbell-athlete.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7624-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/puxada.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7635-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/barra.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/functional-training-area.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/bicicleta.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/mezanino.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/passadeiras.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.academia-workout.com/en/personal-trainer-matosinhos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/treino/supino.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/treino/agachamento-com-cinto.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.academia-workout.com/en/strength-training-matosinhos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/machine-press-effort.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/woman-leg-press.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/prensa.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/banco.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/seated-dumbbell-athlete.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7624-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/puxada.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/gallery/ric-7635-gallery.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/barra.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/functional-training-area.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/bicicleta.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/mezanino.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.academia-workout.com/assets/images/sala/passadeiras.webp</image:loc></image:image>
   </url>
 </urlset>

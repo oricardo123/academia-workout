@@ -373,6 +373,7 @@
           if (!entry.isIntersecting) return;
           const activeId = entry.target.id;
           navLinks.forEach((link) => {
+            if (link.pathname !== location.pathname || link.getAttribute("aria-current") === "page") return;
             const current = link.hash === `#${activeId}`;
             link.classList.toggle("active", current);
             if (current) link.setAttribute("aria-current", "location");

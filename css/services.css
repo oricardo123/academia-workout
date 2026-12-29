@@ -56,10 +56,10 @@
 .svc-hero .svc-actions { margin-top:2rem; }
 .svc-cover { position:relative; background:#1b1b1b; }
 .svc-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
-.svc-gym .svc-cover img { object-position:50% 10%; }
+.svc-gym .svc-cover img { object-position:50% 60%; }
 .svc-process,.svc-tour { display:grid; align-items:center; gap:var(--gap); grid-template-columns:1.06fr .94fr; }
 .svc-process figure { grid-column:1; grid-row:1; }
-.svc-process img { height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 16%; filter:grayscale(1); }
+.svc-process img { height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 16%; }
 .svc-story { max-width: 54ch; }
 .svc-page main .svc-story p.svc-lead {
   font: 500 clamp(1.18rem,1.55vw,1.5rem)/1.44 var(--body);
@@ -79,7 +79,7 @@
 .svc-page main .svc-story p:not(.svc-lead) { font-size:1rem; }
 .svc-tour { grid-template-columns:.75fr 1.25fr; }
 .svc-page .svc-tour p+p { margin-top:1rem; }
-.svc-tour video { height:auto; aspect-ratio:16/9; width:100%; object-fit:cover; background:#111; filter:grayscale(1); }
+.svc-tour video { height:auto; aspect-ratio:16/9; width:100%; object-fit:cover; background:#111; }
 .svc-page .svc-zones { margin-top:2.5rem; }
 .svc-zones article { scroll-margin-top:8rem; }
 .svc-zones article:not([hidden]) { display:grid; gap:1.3rem var(--gap); grid-template-columns:1.15fr 1fr; align-items:center; }
@@ -168,7 +168,7 @@
   .svc-page .svc-steps h3 { margin-top:1.2rem; }
 }
 
-.svc-pt .svc-cover img { filter:grayscale(1); object-position:50% 9%; }
+.svc-pt .svc-cover img { object-position:50% 9%; }
 .svc-support {
   display:grid; grid-template-columns:.94fr 1.06fr; gap:var(--gap); align-items:start;
 }
@@ -186,11 +186,7 @@
 .svc-page main .svc-zones h3 { margin:0 0 .85rem; font:700 .77rem/1.5 var(--body); color:#c1c1bc; text-transform:uppercase; letter-spacing:.14em; }
 .svc-zones h4 { font:400 clamp(2.25rem,3.55vw,3.85rem)/1 var(--display); margin:0 0 1.3rem; text-wrap:balance; }
 .zone-pair { display:grid; grid-template-columns:1fr 1fr; gap:clamp(.45rem,1vw,1rem); }
-.zone-pair img { object-fit:cover; height:auto; aspect-ratio: .7; filter:grayscale(1); }
-#polias .zone-pair img:first-child { object-position:77% center; }
-#barras .zone-pair img:first-child { object-position:64% center; }
-#funcional .zone-pair img:first-child { object-position:32% center; }
-#funcional .zone-pair img:last-child { filter:grayscale(1) brightness(1.4); }
+.zone-pair img { object-fit:cover; height:auto; aspect-ratio: .7; }
 .svc-zones:not(.interactive) .zone-pair { grid-row:1; }
 .svc-zone-head { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.3rem 1rem; }
 .svc-page main .svc-zone-head h2 { margin:0; }
@@ -200,7 +196,6 @@
 @media(max-width:820px){
   .svc-pt .svc-cover { height:92vw; }
   .zone-pair img { aspect-ratio:.96; }
-  .zone-pair img[src*="puxada"] { object-position:50% 16%; }
   .svc-page .svc-zones { margin-top:1.3rem; }
 }
 @media(max-width:600px){
@@ -214,8 +209,20 @@
   .svc-pt .svc-cover { min-height:min(45vw,62rem); }
 }
 @media(min-width:821px) and (max-width:970px) {
-  .svc-pt .svc-cover img { object-position:60% 9%; }
+  .svc-pt .svc-cover img { object-position:50% 9%; }
 }
 
 .svc-pt .svc-contact p { max-width: 62ch; }
 .svc-pt #preco a, .svc-pt #horarios a, .svc-gym #cardio-treino a { text-decoration:underline; text-underline-offset:.2em; }
+
+/* Keep both feet visible in the exercise example. */
+.svc-process figure { align-self:center; width:min(100%,33rem); justify-self:center; }
+.svc-process img { display:block; width:100%; height:auto; max-height:44rem; aspect-ratio:3/4; object-fit:contain; object-position:center; }
+.svc-tour video { object-position:50% 39%; }
+#funcional .zone-pair { display:block; }
+#funcional .zone-pair img { aspect-ratio:1.415; object-position:50% 55%; }
+#maquinas .zone-pair img:last-child { object-position:50% 42%; }
+@media (max-width:820px) {
+  .svc-process figure { width:min(100%,30rem); justify-self:center; }
+  #funcional .zone-pair img { aspect-ratio:1.52; }
+}

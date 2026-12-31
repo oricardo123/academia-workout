@@ -31,7 +31,12 @@
     consent = choice;
     try {
       localStorage.setItem(storageKey, JSON.stringify({choice, expires: Date.now() + lifetime}));
-    } catch { /* The current-page choice still applies. */ }
+    } catch {
+      // When storage is full, an older grant must not survive withdrawal on reload.
+      if (choice === "denied") {
+        try { localStorage.removeItem(storageKey); } catch { /* Storage is restricted. */ }
+      }
+    }
   }
 
   // Page/referrer queries and fragments are not sent to Analytics.
@@ -150,17 +155,25 @@
 
   const copy = {
     pt: {
-      title: "Podemos medir visitas e cliques?",
-      description: "Com a tua autorização, o Google Analytics usa cookies para medir páginas visitadas e cliques em contactos. Podes recusar e alterar a escolha no rodapé.",
+      title: "Cookies e privacidade",
+      description: "Para melhorar o site, podemos usar cookies do Google Analytics para medir visitas e cliques nos contactos?",
+      optional: "Podes alterar a tua escolha no rodapé.",
+      customTitle: "Escolhe o que podemos medir",
+      analyticsText: "Permitir cookies para medir visitas às páginas e cliques nos contactos. O conteúdo das mensagens fica de fora.",
       details: "Como a Google utiliza os dados",
-      accept: "Aceitar estatísticas", reject: "Recusar", close: "Fechar",
+      accept: "Aceitar", reject: "Recusar", customize: "Personalizar",
+      save: "Guardar escolhas", close: "Fechar sem alterar",
       preferences: "Preferências de privacidade",
     },
     en: {
-      title: "May we measure visits and clicks?",
-      description: "With your permission, Google Analytics uses cookies to measure page visits and contact clicks. You can decline and change your choice in the footer.",
+      title: "Cookies and privacy",
+      description: "Can we use Google Analytics cookies to count page visits and clicks on contact links to improve the site?",
+      optional: "You can change your choice in the footer.",
+      customTitle: "Choose what we can measure",
+      analyticsText: "Allow cookies to count page visits and clicks on contact links. We exclude message content from these statistics.",
       details: "How Google uses data",
-      accept: "Accept analytics", reject: "Decline", close: "Close",
+      accept: "Accept", reject: "Decline", customize: "Customize",
+      save: "Save choices", close: "Close without saving",
       preferences: "Privacy preferences",
     },
   };
@@ -170,6 +183,7 @@
     if (className) item.className = className;
     return item;
   }
+  let customizing = false;
   const banner = element("section", "analytics-consent");
   banner.id = "analytics-consent";
   banner.hidden = true;
@@ -178,17 +192,32 @@
   const heading = element("h2");
   heading.id = "analytics-consent-title";
   const description = element("p");
+  const optional = element("p");
+  const option = element("label", "analytics-option");
+  option.id = "analytics-options";
+  const analytics = element("input");
+  analytics.type = "checkbox";
+  analytics.autocomplete = "off";
+  analytics.id = "analytics-usage-choice";
+  const optionCopy = element("span");
+  const name = element("strong");
+  name.textContent = "Google Analytics";
+  const explanation = element("span");
+  optionCopy.append(name, explanation);
+  option.append(analytics, optionCopy);
   const details = element("a");
   details.href = "https://policies.google.com/technologies/partner-sites";
   details.target = "_blank";
   details.rel = "noopener noreferrer";
-  content.append(heading, description, details);
+  content.append(heading, description, option, optional, details);
   const actions = element("div", "analytics-consent-actions");
-  const reject = element("button");
-  const accept = element("button");
+  const accept = element("button", "analytics-accept");
+  const reject = element("button", "analytics-decline-all");
+  const customize = element("button", "analytics-customize");
+  customize.setAttribute("aria-controls", option.id);
   const close = element("button", "analytics-consent-close");
-  [reject, accept, close].forEach((button) => { button.type = "button"; });
-  actions.append(accept, reject, close);
+  for (const button of [accept, reject, customize, close]) button.type = "button";
+  actions.append(accept, reject, customize, close);
   banner.append(content, actions);
   const skipLink = document.querySelector(".skip-link");
   if (skipLink) skipLink.after(banner);
@@ -213,11 +242,14 @@
   function translate() {
     const language = document.documentElement.lang.startsWith("en") ? "en" : "pt";
     const words = copy[language];
-    heading.textContent = words.title;
+    heading.textContent = customizing ? words.customTitle : words.title;
     description.textContent = words.description;
+    explanation.textContent = words.analyticsText;
+    optional.textContent = words.optional;
     details.textContent = words.details;
-    accept.textContent = words.accept;
+    accept.textContent = customizing ? words.save : words.accept;
     reject.textContent = words.reject;
+    customize.textContent = words.customize;
     close.textContent = words.close;
     preferences.textContent = words.preferences;
   }
@@ -233,39 +265,57 @@
     returnFocus = null;
     if (destination) destination.focus({preventScroll: true});
   }
-  function showBanner(focus = false) {
-    close.hidden = !consent;
+  function showBanner(custom = false) {
+    customizing = custom;
+    description.hidden = custom;
+    option.hidden = !custom;
+    customize.hidden = custom;
+    close.hidden = !custom;
+    analytics.checked = consent === "granted";
+    translate();
     banner.hidden = false;
+    banner.scrollTop = content.scrollTop = 0;
     document.body.classList.add("analytics-consent-open");
     preferences.setAttribute("aria-expanded", "true");
-    if (focus) { returnFocus = preferences; accept.focus(); }
+    if (custom) analytics.focus();
   }
-  reject.addEventListener("click", () => {
-    saveConsent("denied"); hideBanner(); stopAnalytics();
-  });
-  accept.addEventListener("click", () => {
-    saveConsent("granted"); hideBanner(); startAnalytics();
-  });
-  close.addEventListener("click", hideBanner);
-  preferences.addEventListener("click", () => showBanner(true));
+  function closeDraft() {
+    if (returnFocus || consent) hideBanner();
+    else {
+      showBanner();
+      customize.focus();
+    }
+  }
+  function applyChoice(allow) {
+    const next = allow ? "granted" : "denied";
+    if (next !== consent) saveConsent(next);
+    hideBanner();
+    if (allow) startAnalytics();
+    else stopAnalytics();
+  }
+  accept.addEventListener("click", () => applyChoice(!customizing || analytics.checked));
+  reject.addEventListener("click", () => applyChoice(false));
+  customize.addEventListener("click", () => showBanner(true));
+  close.addEventListener("click", closeDraft);
+  preferences.addEventListener("click", () => { returnFocus = preferences; showBanner(true); });
   banner.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && consent) hideBanner();
+    if (event.key === "Escape" && customizing) {
+      event.preventDefault();
+      closeDraft();
+    }
   });
-  window.addEventListener("storage", (event) => {
-    if (event.key !== storageKey) return;
+  function syncConsent() {
     consent = readConsent();
     if (consent !== "granted") stopAnalytics();
     else startAnalytics();
     if (!consent) showBanner(); else hideBanner();
-  });
-
-  consent = readConsent();
-  window[disableKey] = consent !== "granted";
-  if (consent === "granted") startAnalytics();
-  else {
-    clearAnalyticsCookies();
-    if (!consent) showBanner();
   }
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey || event.key === null) syncConsent();
+  });
+  window.addEventListener("pageshow", event => { if (event.persisted) syncConsent(); });
+
+  syncConsent();
   try {
     if (sessionStorage.getItem(focusKey) === "1") {
       sessionStorage.removeItem(focusKey);

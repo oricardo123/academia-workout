@@ -30,7 +30,13 @@ html:has(body.analytics-consent-open) {
   text-transform: none;
   letter-spacing: normal;
 }
-.analytics-consent-copy { flex: 1; min-width: 0; }
+.analytics-consent-copy {
+  flex: 1;
+  min-width: 0;
+  /* Keep focus rings inside the scrollable area on short displays. */
+  padding: 6px;
+  margin: -6px;
+}
 .analytics-consent h2 {
   margin: 0 0 0.4rem;
   color: #fff;
@@ -40,10 +46,17 @@ html:has(body.analytics-consent-open) {
 }
 .analytics-consent p { margin: 0 0 0.4rem; color: #eee; font: inherit; }
 .analytics-consent a { color: #fff; text-decoration: underline; font: inherit; }
-.analytics-consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.analytics-consent-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 19rem);
+  gap: .4rem .6rem;
+  flex-shrink: 0;
+}
 .analytics-consent button {
   min-height: 44px;
-  padding: 0.7rem 1rem;
+  padding: .65rem .35rem;
+  min-width: 0;
   border: 1px solid #eee;
   border-radius: 0;
   background: #f7f7f4;
@@ -53,7 +66,33 @@ html:has(body.analytics-consent-open) {
   letter-spacing: normal;
   text-transform: none;
 }
-.analytics-consent .analytics-consent-close { background: transparent; color: #fff; }
+.analytics-consent .analytics-consent-close,
+.analytics-consent .analytics-customize {
+  grid-column: 1 / -1;
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.analytics-consent .analytics-option {
+  display: flex;
+  gap: .7rem;
+  align-items: flex-start;
+  padding: .6rem 0;
+  border-top: 1px solid #ffffff42;
+  color: #eee;
+  cursor: pointer;
+  font: 400 14px/1.4 Arial, sans-serif;
+}
+.analytics-option strong { display: block; color: #fff; }
+.analytics-option input {
+  flex: 0 0 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: white;
+}
+.analytics-option input:focus-visible { outline: 3px solid #9ed8ff; outline-offset: 3px; }
 .analytics-consent button:focus-visible,
 .analytics-consent a:focus-visible,
 .analytics-preferences button:focus-visible { outline: 3px solid #9ed8ff; outline-offset: 3px; }
@@ -72,9 +111,12 @@ html:has(body.analytics-consent-open) {
 .analytics-consent-open .floating-whatsapp,
 .analytics-consent-open .floating-visit { visibility: hidden; }
 
-@media (max-width: 700px) {
-  .analytics-consent { align-items: stretch; flex-direction: column; gap: 1rem; padding: 1rem; }
-  .analytics-consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
-  .analytics-consent-close { grid-column: 1 / -1; }
+@media (max-width: 860px) {
+  .analytics-consent { align-items: stretch; flex-direction: column; gap: .85rem; padding: 1rem; max-height: 70svh; }
+  .analytics-consent-copy { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .analytics-consent-actions { width: 100%; }
   .analytics-preferences { padding-bottom: 5rem; }
+}
+@media (min-width: 861px) and (max-height: 520px) {
+  .analytics-consent-copy { max-height: calc(100svh - 5rem); overflow-y: auto; }
 }

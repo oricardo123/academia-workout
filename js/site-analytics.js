@@ -162,7 +162,7 @@
       analyticsText: "Permitir cookies para medir visitas às páginas e cliques nos contactos. O conteúdo das mensagens fica de fora.",
       details: "Como a Google utiliza os dados",
       accept: "Aceitar", reject: "Recusar", customize: "Personalizar",
-      save: "Guardar escolhas", close: "Fechar sem alterar",
+      save: "Guardar escolhas", back: "Voltar", close: "Fechar sem alterar",
       preferences: "Preferências de privacidade",
     },
     en: {
@@ -173,7 +173,7 @@
       analyticsText: "Allow cookies to count page visits and clicks on contact links. We exclude message content from these statistics.",
       details: "How Google uses data",
       accept: "Accept", reject: "Decline", customize: "Customize",
-      save: "Save choices", close: "Close without saving",
+      save: "Save choices", back: "Back", close: "Close without saving",
       preferences: "Privacy preferences",
     },
   };
@@ -184,13 +184,16 @@
     return item;
   }
   let customizing = false;
-  const banner = element("section", "analytics-consent");
+  const banner = element("dialog", "analytics-consent");
   banner.id = "analytics-consent";
   banner.hidden = true;
   banner.setAttribute("aria-labelledby", "analytics-consent-title");
+  banner.setAttribute("closedby", "closerequest");
   const content = element("div", "analytics-consent-copy");
   const heading = element("h2");
   heading.id = "analytics-consent-title";
+  heading.tabIndex = -1;
+  heading.autofocus = true;
   const description = element("p");
   const optional = element("p");
   const option = element("label", "analytics-option");
@@ -222,19 +225,12 @@
   const skipLink = document.querySelector(".skip-link");
   if (skipLink) skipLink.after(banner);
   else document.body.append(banner);
-  if (typeof ResizeObserver === "function") {
-    new ResizeObserver(([entry]) => {
-      if (banner.hidden) return;
-      const box = entry.borderBoxSize?.[0] || entry.borderBoxSize;
-      const height = box?.blockSize ?? banner.offsetHeight;
-      document.documentElement.style.setProperty("--consent-height", Math.ceil(height) + "px");
-    }).observe(banner, {box: "border-box"});
-  }
 
   const preferencesRow = element("div", "analytics-preferences");
   const preferences = element("button");
   preferences.type = "button";
   preferences.setAttribute("aria-controls", banner.id);
+  preferences.setAttribute("aria-haspopup", "dialog");
   preferences.setAttribute("aria-expanded", "false");
   preferencesRow.append(preferences);
   (document.querySelector("footer") || document.body).append(preferencesRow);
@@ -250,17 +246,18 @@
     accept.textContent = customizing ? words.save : words.accept;
     reject.textContent = words.reject;
     customize.textContent = words.customize;
-    close.textContent = words.close;
+    close.textContent = returnFocus ? words.close : words.back;
     preferences.textContent = words.preferences;
   }
   translate();
   new MutationObserver(translate).observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
 
   function hideBanner() {
-    const inside = document.activeElement && banner.contains(document.activeElement);
-    const destination = inside && (returnFocus || (document.activeElement.matches(":focus-visible") && skipLink));
+    if (!banner.open) return;
+    const destination = returnFocus || (document.activeElement?.matches(":focus-visible") && skipLink);
+    banner.close();
     banner.hidden = true;
-    document.body.classList.remove("analytics-consent-open");
+    document.documentElement.classList.remove("analytics-consent-open");
     preferences.setAttribute("aria-expanded", "false");
     returnFocus = null;
     if (destination) destination.focus({preventScroll: true});
@@ -273,11 +270,15 @@
     close.hidden = !custom;
     analytics.checked = consent === "granted";
     translate();
-    banner.hidden = false;
+    if (!banner.open) {
+      banner.inert = false;
+      banner.hidden = false;
+      banner.showModal();
+      document.documentElement.classList.add("analytics-consent-open");
+    }
     banner.scrollTop = content.scrollTop = 0;
-    document.body.classList.add("analytics-consent-open");
     preferences.setAttribute("aria-expanded", "true");
-    if (custom) analytics.focus();
+    if (custom) analytics.focus({preventScroll: true});
   }
   function closeDraft() {
     if (returnFocus || consent) hideBanner();
@@ -298,11 +299,10 @@
   customize.addEventListener("click", () => showBanner(true));
   close.addEventListener("click", closeDraft);
   preferences.addEventListener("click", () => { returnFocus = preferences; showBanner(true); });
-  banner.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && customizing) {
-      event.preventDefault();
-      closeDraft();
-    }
+  banner.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    if (customizing) closeDraft();
+    else applyChoice(false);
   });
   function syncConsent() {
     consent = readConsent();
